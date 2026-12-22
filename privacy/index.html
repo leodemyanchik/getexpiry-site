@@ -18,7 +18,7 @@
         </a>
         
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last Updated: October 16, 2026</p>
+        <p class="last-updated">Last Updated: December 22, 2026</p>
 
         <p>
           At <strong>Expiry</strong>, we respect your privacy and are committed to protecting the personal data you share with us. This Privacy Policy explains how we collect, use, process, and safeguard your information when you use our mobile application and related services.
@@ -33,6 +33,10 @@
           <li><strong>Local Storage:</strong> Your coupon data is cached locally on your device using encrypted/secure local storage for offline access.</li>
           <li><strong>Notification Tokens:</strong> Device notification identifiers used solely to send you local and push notifications for coupon expiration alerts.</li>
           <li><strong>App Usage Analytics:</strong> When you are signed in, the app records a limited set of usage events together with your account identifier and a random app-installation identifier. See <a href="#app-analytics">In-app analytics</a> below.</li>
+          <li><strong>Purchases:</strong> If you buy Expiry Pro, we receive confirmation of the purchase linked to your account identifier. We never receive your card or other payment details. See <a href="#purchases">Purchases</a> below.</li>
+          <li><strong>Email Import:</strong> If you turn on email import, we create a personal import address for you and keep the email addresses you verify as allowed senders. See <a href="#email-import">Email import</a> below.</li>
+          <li><strong>Family Wallet:</strong> If you create or join a family wallet, we keep your membership, the name you choose to show to other members and which items you share. See <a href="#family-wallet">Family wallet</a> below.</li>
+          <li><strong>Location (iPhone):</strong> If you turn on nearby alerts, the app uses your location on your device. It is not sent to our servers. See <a href="#nearby-alerts">Nearby alerts and location</a> below.</li>
           <li><strong>Ad Attribution (iPhone):</strong> Whether the app was installed from an Apple Ads campaign, as verified with Apple. See <a href="#apple-ads-attribution">Apple Ads attribution</a> below.</li>
         </ul>
 
@@ -43,6 +47,9 @@
           <li>To process receipt images using Optical Character Recognition (OCR).</li>
           <li>To synchronize your data across your signed-in devices via cloud storage.</li>
           <li>To send timely expiration reminders and notifications.</li>
+          <li>To create drafts from voucher emails you forward to your import address.</li>
+          <li>To share the items you choose with the members of your family wallet.</li>
+          <li>To verify and restore your Expiry Pro purchase and apply the limit of the free plan.</li>
           <li>To provide customer support and respond to your requests.</li>
           <li>To understand which features are used, measure whether people return to the app, and improve Expiry (analytics).</li>
         </ul>
@@ -53,6 +60,9 @@
           <li><strong>Supabase:</strong> Used for secure user authentication, database management, and cloud synchronization.</li>
           <li><strong>OpenAI API:</strong> When you request AI import, the receipt or coupon image is sent through our server to OpenAI to extract the fields shown for your review. When you request an AI card cover, we send only your selected style, palette and category, not your saved card image, codes or account details. Our server does not log these images, prompts or provider responses. AI import requests use the API's non-stored response option; provider-side processing and retention remain subject to <a href="https://platform.openai.com/docs/guides/your-data" target="_blank" rel="noopener noreferrer">OpenAI's API data controls</a>.</li>
           <li><strong>Apple / Google OAuth:</strong> Used solely to verify your identity during sign-in.</li>
+          <li><strong>Apple App Store and RevenueCat:</strong> Apple processes the payment for Expiry Pro. RevenueCat helps us verify and restore the purchase. See <a href="#purchases">Purchases</a> below.</li>
+          <li><strong>Resend:</strong> Receives the emails you forward to your import address and sends the verification code for an allowed sender. See <a href="#email-import">Email import</a> below.</li>
+          <li><strong>Apple Maps (iPhone):</strong> Used on your device to find stores near you for nearby alerts. See <a href="#nearby-alerts">Nearby alerts and location</a> below.</li>
           <li><strong>Store logos (Hunter, Google):</strong> To show a store's logo, the app may turn the store name into a web address (for example, "amazon.com") and request that site's public logo from Hunter's logo service or Google's favicon service. Only this address is sent, never your codes, amounts, dates, notes or account details.</li>
         </ul>
         <p>We do <strong>not</strong> sell, rent, or trade your personal data to third parties or advertising networks.</p>
@@ -85,6 +95,22 @@
         <p>The Expiry mobile app collects first-party product analytics to understand which features are used and whether people come back to the app. When you are signed in, the app records these events: opening the app, opening a saved card or coupon code, and tapping or opening an expiry reminder. Our servers also record when coupons, cards and reminders are created, marked as used or unused, or deleted.</p>
         <p>Each record contains your account identifier, a random identifier created for this installation of the app, a session identifier, the platform (iOS or Android), timestamps and the type of event. Records that relate to a specific card, coupon or reminder store only its internal identifier, not its title, merchant, code, barcode, images or notes. This analytics data is linked to your account.</p>
         <p>Analytics data is stored with our database provider Supabase. We do not sell it, share it with advertising networks or data brokers, or use it to track you across apps and websites owned by other companies. The app does not access your device's advertising identifier. If you are offline, events are kept on your device for up to 30 days and sent when a connection is available. Analytics records are kept while your account is active and are deleted together with your account when you delete it.</p>
+
+        <p>When you are signed in, the app also records events when you view the Expiry Pro offer, tap the purchase button, close the offer or try to restore a purchase. These events can include where the offer was opened from, the number of saved items, the App Store country, whether the product was available, the app version and build, the outcome of the action and the time spent on the offer. They do not include codes of coupons or cards, images, email addresses or prices.</p>
+
+        <h2 id="purchases">Purchases</h2>
+        <p>Expiry Pro is a one-time purchase made through the Apple App Store. Apple processes the payment; we never receive your card number or other payment details. To verify the purchase and restore it on your devices, the app uses RevenueCat. RevenueCat receives your Expiry account identifier, the purchase information provided by Apple (the product, the date and status of the purchase, the App Store country and Apple's transaction identifiers) and technical information sent by its software, such as the app version, device model, operating system version and IP address. We do not send RevenueCat your email address, coupons, cards or images.</p>
+        <p>Our servers store only whether Expiry Pro is active for your account and when this was last checked. This record is deleted together with your account. Deleting your account does not cancel or refund a purchase; refunds are handled by Apple. Purchase records kept by Apple and RevenueCat are subject to their own policies; contact support@getexpiry.me to ask us to delete the record held by RevenueCat. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat's Privacy Policy</a>.</p>
+
+        <h2 id="email-import">Email import</h2>
+        <p>Email import is optional. When you turn it on, we create a personal import address for you. Only email addresses that you verify are allowed to send to it; to verify an address we send it a one-time code and keep the address in your list of allowed senders until you remove it.</p>
+        <p>When you forward a voucher email to your import address, our email provider Resend receives the message and its attachments. Our server reads the text and supported attachments of that message and sends them to OpenAI to extract the voucher fields, in the same way as AI import of an image. The result is saved as a private draft for you to review in the app. Our servers do not keep the email itself. A draft that you neither save nor delete is removed after 7 days, and technical delivery records after 10 days. Messages received by Resend are kept according to Resend's retention settings. Please forward only voucher emails, and do not forward messages that contain information you do not want processed in this way. You can replace or remove your import address at any time; after that, emails sent to the old address are not accepted.</p>
+
+        <h2 id="family-wallet">Family wallet</h2>
+        <p>Family wallet is optional. Members of a family wallet see only the cards and coupons that another member has explicitly chosen to share, together with the name that member chose to show. The person who created the family wallet can also see the email addresses of its members. Shared items can be viewed and used by the other members. You can stop sharing an item or leave the family wallet at any time; items you did not share stay private.</p>
+
+        <h2 id="nearby-alerts">Nearby alerts and location</h2>
+        <p>Nearby alerts are optional and work only after you allow location access on your iPhone. The app uses your location on your device to notice when you are near a store that matches a saved coupon and shows a notification. To find such stores, the app asks Apple Maps to search for the store names of your active coupons in the area around you; Apple handles these requests under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">its privacy policy</a>. Your location is not sent to our servers and we do not keep a history of it. You can turn nearby alerts off in the app or withdraw location access in iOS Settings at any time.</p>
 
         <h2 id="apple-ads-attribution">Apple Ads attribution</h2>
         <p>On iPhone, Expiry uses Apple's AdServices framework to learn whether the app was installed after someone tapped or viewed an Expiry ad in the App Store, so we can measure which ad campaigns bring people who actually use the app. The app asks iOS for an attribution token and sends it to our server, which checks it with Apple. Apple returns whether the install is attributed to an Apple Ads campaign and, if so, identifiers for the campaign, ad group, keyword and ad, the country or region, the type of conversion and the date of the ad interaction.</p>
