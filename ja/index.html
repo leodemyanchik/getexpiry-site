@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja" style="--hs:.94;--hp:.97;--h1:.78;--h0:.8;--hq:.97">
+<head>
+<meta charset="utf-8">
+<title>クーポンとポイントカードをiPhoneにまとめる — Expiry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0a1c">
+<meta name="description" content="クーポン、ギフトカード、ポイントカードをiPhoneひとつにまとめて、期限が切れる前にお知らせします。">
+<link rel="canonical" href="https://getexpiry.me/ja/">
+<link rel="alternate" hreflang="en" href="https://getexpiry.me/">
+<link rel="alternate" hreflang="pl" href="https://getexpiry.me/pl/">
+<link rel="alternate" hreflang="de" href="https://getexpiry.me/de/">
+<link rel="alternate" hreflang="fr" href="https://getexpiry.me/fr/">
+<link rel="alternate" hreflang="es" href="https://getexpiry.me/es/">
+<link rel="alternate" hreflang="it" href="https://getexpiry.me/it/">
+<link rel="alternate" hreflang="pt-BR" href="https://getexpiry.me/pt-br/">
+<link rel="alternate" hreflang="ar" href="https://getexpiry.me/ar/">
+<link rel="alternate" hreflang="ja" href="https://getexpiry.me/ja/">
+<link rel="alternate" hreflang="x-default" href="https://getexpiry.me/">
+<meta property="og:title" content="クーポンとポイントカードをiPhoneにまとめる — Expiry">
+<meta property="og:description" content="クーポン、ギフトカード、ポイントカードをiPhoneひとつにまとめて、期限が切れる前にお知らせします。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getexpiry.me/ja/">
+<meta property="og:image" content="https://getexpiry.me/assets/home/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/home/icon.png">
+<link rel="apple-touch-icon" href="/assets/home/icon.png">
+<link rel="preload" as="font" type="font/woff" href="/assets/home/outfit.woff" crossorigin>
+<link rel="stylesheet" href="/assets/site-analytics.css">
+<link rel="stylesheet" href="/assets/home/home.css">
+<style>@font-face{font-family:Outfit;src:url(/assets/home/noto-ja.woff) format("woff");font-weight:100 900;font-display:swap;unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}@font-face{font-family:"DM Sans";src:url(/assets/home/noto-ja.woff) format("woff");font-weight:100 900;font-display:swap;unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}</style>
+<script defer src="/assets/site-analytics.js"></script>
+<noscript><style>.film,.pan,.stage,.pan-stage{height:auto!important;position:static}.stage>*{position:static}.stage>[aria-hidden],.hint{display:none}.step,.stage .step.dark{visibility:visible;width:auto;color:var(--white);padding:60px 24px}.track{flex-direction:column;width:auto}.art,.deck,.pile{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#cards">アニメーションをスキップ</a>
+
+<header class="header" id="top">
+  <a class="brand" dir="ltr" href="#top" aria-label="Expiry、ページの先頭へ">expiry<i>.</i></a>
+  <nav aria-label="メインメニュー">
+    <a href="#how">使い方</a>
+    <a href="#cards">ポイントカード</a>
+    <a href="#questions">よくある質問</a>
+  </nav>
+  <details class="lang">
+    <summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.500 3.900 5.500 3.900 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3z"/></svg>JA</summary>
+    <ul><li><a href="/" lang="en" hreflang="en" data-site-language="en">English</a></li><li><a href="/pl/" lang="pl" hreflang="pl" data-site-language="pl">Polski</a></li><li><a href="/de/" lang="de" hreflang="de" data-site-language="de">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-site-language="fr">Français</a></li><li><a href="/es/" lang="es" hreflang="es" data-site-language="es">Español</a></li><li><a href="/it/" lang="it" hreflang="it" data-site-language="it">Italiano</a></li><li><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR" data-site-language="pt-br">Português</a></li><li><a href="/ar/" lang="ar" hreflang="ar" data-site-language="ar" dir=rtl>العربية</a></li><li><a href="/ja/" lang="ja" hreflang="ja" data-site-language="ja" aria-current=page>日本語</a></li></ul>
+  </details>
+  <a class="button small" href="https://apps.apple.com/app/id6780260457?l=ja">入手</a>
+</header>
+<script src="/assets/site-language.js"></script>
+
+<main id="main">
+
+<!-- Фильм: одна закреплённая сцена, время в ней задаёт прокрутка -->
+<section class="film" id="how" aria-label="1枚のクーポンの旅">
+  <div class="stage">
+    <div class="sky" aria-hidden="true"><b class="g violet"></b><b class="g teal"></b><b class="g amber"></b><svg class="rings" viewBox="-500 -500 1000 1000"></svg></div>
+
+    <div class="count" aria-hidden="true"><div class="reel"></div><p><span class="d-many">日後に期限切れ</span><span class="d-one">日後に期限切れ</span></p></div>
+    <div class="objs" aria-hidden="true"></div>
+    <div class="phone" aria-hidden="true"></div>
+    <div class="tickets" aria-hidden="true"></div>
+
+    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="beam" aria-hidden="true"></div>
+    <ul class="reads" aria-hidden="true"><li>UNIQLO</li><li>¥3,000オフ</li><li>期限：12月31日</li></ul>
+
+    <div class="notif" aria-hidden="true">
+      <img src="/assets/home/app-icon.webp" alt="" width="48" height="48">
+      <div><strong>UNIQLOのクーポンは明日まで</strong><span>¥3,000オフ。タップしてコードを表示。</span></div>
+      <time>今</time>
+    </div>
+
+    <div class="till" aria-hidden="true">
+      <p class="till-name">UNIQLO</p>
+      <div class="bars"></div>
+      <p class="till-num">5412345678908</p>
+      <div class="laser"></div>
+      <div class="paid"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>¥3,000オフ</div>
+    </div>
+
+    <div class="hero step">
+      <h1><span class="ln"><span>クーポンを</span></span> <span class="ln soft"><span>もう無駄にしない。</span></span></h1>
+      <p>クーポン、ギフトカード、ポイントカードをひとつにまとめて、期限が切れる前にお知らせします。</p>
+      <a class="button" href="https://apps.apple.com/app/id6780260457?l=ja">App Storeでダウンロード</a>
+      <small>iPhone対応</small>
+    </div>
+    <p class="hint" data-short="スクロール"><span>スクロールして、クーポンがレジに届くまでを見る</span><i></i></p>
+
+    <div class="step side" data-in="1.12" data-out="2.64">
+      <h2><span class="ln"><span>クーポンを</span></span> <span class="ln soft"><span>撮るだけ。</span></span></h2>
+      <p>お店、金額、有効期限をExpiryが読み取ります。保存する前に内容を確認できます。</p>
+    </div>
+    <div class="step side" data-in="2.78" data-out="4.32">
+      <h2><span class="ln"><span>ほかのクーポンと</span></span> <span class="ln soft"><span>ひとつの場所に。</span></span></h2>
+      <p>クーポンもギフトカードも同じリストに。期限が近いものから順に並びます。</p>
+    </div>
+    <div class="step side" data-in="4.5" data-out="6.3">
+      <h2><span class="ln"><span>期限が切れる前に</span></span> <span class="ln soft"><span>お知らせ。</span></span></h2>
+      <p>前日に届きます。日にちと時間は自由に変えられます。</p>
+    </div>
+    <div class="step side dark" data-in="6.93" data-out="7.72">
+      <h2><span class="ln"><span>レジで</span></span> <span class="ln soft"><span>さっとスキャン。</span></span></h2>
+      <p>コードが画面いっぱいに表示され、そのまま読み取れます。</p>
+    </div>
+    <div class="step side" data-in="8.12" data-out="99">
+      <h2><span class="ln"><span>¥3,000おトク。</span></span> <span class="ln soft"><span>忘れずに使えた。</span></span></h2>
+      <p>使用済みにすると、節約額の合計に加算されます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Панорама: вертикальная прокрутка ведёт ленту вбок -->
+<section class="pan" aria-label="Expiryのほかの使い方">
+  <div class="pan-stage">
+    <div class="track">
+      <article class="panel p-mail">
+        <div class="copy"><h2>メールから <span class="soft">そのまま登録。</span></h2><p>クーポンのメールをExpiryの専用アドレスに転送。下書きを確認して保存します。</p></div>
+        <div class="art" aria-hidden="true"></div>
+      </article>
+      <article class="panel p-ten">
+        <div class="copy"><h2>写真10枚を <span class="soft">まとめて追加。</span></h2><p>引き出しいっぱいのクーポンも一度で読み込み。写真1枚が1件になります。</p></div>
+        <div class="art" aria-hidden="true"></div>
+      </article>
+      <article class="panel p-home">
+        <div class="copy"><h2>ホーム画面で <span class="soft">すぐ確認。</span></h2><p>ウィジェットに期限が近いものとポイントカードのバーコードを表示します。</p></div>
+        <div class="art" aria-hidden="true"></div>
+      </article>
+      <article class="panel p-fam">
+        <div class="copy"><h2>家族と <span class="soft">共有。</span></h2><p>家族に見えるのは、共有したカードとクーポンだけです。</p></div>
+        <div class="art" aria-hidden="true"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cards" id="cards" tabindex="-1">
+  <div class="copy">
+    <h2>ポイントカードには <span class="soft">専用の場所を。</span></h2>
+    <p>お店の名前で検索したり、よく使うカードを上に固定したり。タップすればバーコード、QRコード、番号をオフラインでも表示できます。</p>
+    <p>カードに割引や有効期限は必要ありません。</p>
+  </div>
+  <div class="deck" aria-hidden="true"></div>
+</section>
+
+<section class="maker">
+  <blockquote>いちばんの割引は、忘れずに使えた割引。</blockquote>
+  <p>紙のクーポンやスクリーンショットを、私はいつも忘れていました。だから、期限の前に知らせてくれるシンプルな置き場所を作りました。</p>
+  <p class="who">Leonid、Expiry開発者</p>
+</section>
+
+
+<section class="faq" id="questions">
+  <h2>よくある質問</h2>
+  <div>
+    <details><summary>Expiryは無料ですか？</summary><p>カードやクーポンを5件まで無料で保存できます。Expiry Proなら上限がなくなります。一度の購入だけで、自動課金はありません。</p></details>
+    <details><summary>新しい割引を探してくれますか？</summary><p>いいえ。紙のクーポン、メールのクーポン、スクリーンショットなど、すでに持っているものを整理するアプリです。</p></details>
+    <details><summary>読み取った内容は確認が必要ですか？</summary><p>はい。読み取りを間違えることがあります。保存する前に金額、コード、期限を確認し、最低購入金額は元のクーポンで確かめてください。</p></details>
+    <details><summary>紙のクーポンは捨ててもいいですか？</summary><p>スマートフォンのコードが使えると分かるまで、原本を保管してください。利用条件はお店ごとに異なります。</p></details>
+    <details><summary>共有されたクーポンを見るのにExpiryは必要ですか？</summary><p>いいえ。リンクを開けばブラウザでコードを確認できます。1回限りのコードは1回しか使えません。</p></details>
+    <details><summary>対応している端末は？</summary><p>iPhoneで利用でき、40あまりの言語に対応しています。現在、Android版はありません。</p></details>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="pile" aria-hidden="true"></div>
+  <h2>最初のクーポンを <span class="soft">期限が切れる前に。</span></h2>
+  <a class="button" href="https://apps.apple.com/app/id6780260457?l=ja">App Storeでダウンロード</a>
+</section>
+</main>
+
+<footer>
+  <a class="brand" dir="ltr" href="#top">expiry<i>.</i></a>
+  <nav aria-label="フッター"><a href="/privacy/">プライバシー（英語）</a><a href="/terms/">利用規約（英語）</a><a href="mailto:support@getexpiry.me">support@getexpiry.me</a></nav>
+  <p>このページのクーポンとカードは例です。Expiryは表示されているお店と提携していません。 © 2026 Expiry</p>
+</footer>
+<script>window.EXPIRY={"base":"/assets/home/","rtl":false,"screens":["screen-coupons-ja.webp","screen-reminders-ja.webp"],"rows":[[203,274],[275,346],[402,473],[474,545]],"tickets":[{"n":"UNIQLO","id":"uniqlo","p":"hoodie","v":"¥3,000オフ","d":"期限：12月31日","a":"お会計で表示","c":["#28233f","#493866"]},{"n":"無印良品","id":"muji","p":"gift","v":"25%オフ","d":"期限：1月4日","a":"お会計で表示","c":["#241446","#492888"]},{"n":"amazon","id":"amazon","p":"parcel","v":"20%オフ","d":"期限：1月7日","a":"コードをコピー","c":["#5e2a12","#a4481c"]},{"n":"Starbucks","id":"starbucks","p":"starbucks","v":"¥500オフ","d":"期限：1月10日","a":"お会計で表示","c":["#0d5f4b","#0b302b"]}],"deck":[["IKEA Family","ikea","#0b66b4","#083e75"],["Starbucks","starbucks","#00754a","#0b4a35"],["UNIQLO","uniqlo","#e60012","#86000d"],["無印良品","muji","#93283d","#4d121e"],["AEON","aeon","#b0287e","#5e1145"]],"paper":["¥3,000","次回のお買い物で割引","有効期限 2026年12月31日"],"mail":["自分宛、9:41","20%オフクーポンが届きました","転送"],"scraps":[["イオン","¥300"],["ローソン","¥50"],["無印良品","25%"],["ニトリ","¥500"],["Starbucks","¥500"],["GU","10%"],["ロフト","15%"],["すかいらーく","¥200"],["amazon","20%"],["UNIQLO","¥3,000"]],"widget":["まもなく期限切れ","明日","3日後","7日後","ポイントカード"],"off":["−¥3,000","−25%","−20%","−¥500"],"card":["AEON","aeon"],"family":["L","さ","健"],"shared":["さくらさんが共有","健さんが共有"]}</script>
+<script src="/assets/home/film.js"></script>
+</body>
+</html>

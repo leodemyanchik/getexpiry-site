@@ -10,7 +10,8 @@ function setup({languages = ['pl-PL', 'en-US'], language = 'en-US', lang = 'en',
   const handlers = {};
   const writes = [];
   const currentLink = {focused: false, focus() { this.focused = true; }};
-  const prompt = {hidden: true, contains: element => Boolean(element?.inPrompt)};
+  const line = {}, link = {dataset: {}};
+  const prompt = {hidden: true, line, link, contains: element => Boolean(element?.inPrompt), querySelector: tag => tag === 'p' ? line : link};
   const document = {
     documentElement: {lang}, activeElement: null,
     querySelector(selector) {
@@ -50,16 +51,28 @@ check('An English-first browser is not treated as Polish because of its backup l
   assert.equal(setup({languages: ['en-GB', 'pl-PL']}).prompt.hidden, true);
 });
 check('The first supported language wins; unrelated languages do not imply Poland', () => {
-  assert.equal(setup({languages: ['de-DE', 'pl-PL', 'en']}).prompt.hidden, false);
+  const german = setup({languages: ['ru-RU', 'de-DE', 'pl-PL', 'en']}).prompt;
+  assert.equal(german.hidden, false); assert.equal(german.link.href, '/de/');
   for (const languages of [['en'], ['ru-RU'], [], ['x-pl']]) assert.equal(setup({languages}).prompt.hidden, true);
+});
+check('Every translated homepage is offered in its own language', () => {
+  const homes = require('./seo-pages.cjs').filter(p => p.topic === 'home' && p.lang !== 'en');
+  for (const home of homes) {
+    const {hidden, line, link} = setup({languages: [home.lang]}).prompt;
+    assert.equal(hidden, false, home.lang); assert.ok(line.textContent && link.textContent);
+    assert.equal(link.href, home.route); assert.equal(link.lang, home.lang); assert.equal(line.lang, home.lang);
+    assert.equal(link.dataset.siteLanguage, home.route.slice(1, -1));
+    assert.equal(link.dir, home.lang === 'ar' ? 'rtl' : 'ltr');
+  }
+  for (const language of ['pt', 'pt-PT', 'pt-BR']) assert.equal(setup({languages: [language]}).prompt.link.href, '/pt-br/');
 });
 check('navigator.language fallback and malformed values are safe', () => {
   assert.equal(setup({languages: null, language: 'pl-PL'}).prompt.hidden, false);
   assert.equal(setup({languages: [null, 'pl-PL']}).prompt.hidden, false);
 });
 check('Saved manual choices suppress further prompts; unknown values do not', () => {
-  for (const saved of ['en', 'pl']) assert.equal(setup({saved}).prompt.hidden, true);
-  assert.equal(setup({saved: 'fr'}).prompt.hidden, false);
+  for (const saved of ['en', 'pl', 'de', 'pt-br']) assert.equal(setup({saved}).prompt.hidden, true);
+  for (const saved of ['ru', 'toString']) assert.equal(setup({saved}).prompt.hidden, false);
 });
 check('Stay in English saves the choice, hides the prompt and restores focus', () => {
   const page = setup(); page.click('en', {inside: true});
@@ -95,8 +108,8 @@ check('No redirects, geo/analytics requests, or cookie writes are introduced', (
 });
 check('Prompt is progressive enhancement; real links and excluded routes are preserved', () => {
   const home = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-  assert.ok(home.includes('data-language-prompt hidden lang="pl"'));
-  assert.ok(home.includes('href="/pl/" hreflang="pl" data-site-language="pl"'));
+  assert.ok(/<aside [^>]*data-language-prompt hidden>/.test(home));
+  assert.ok(home.includes('href="/pl/" lang="pl" hreflang="pl" data-site-language="pl"'));
   assert.ok(home.indexOf('src="/assets/site-language.js"') < home.indexOf('<main'));
   const polish = fs.readFileSync(path.join(__dirname, '../pl/index.html'), 'utf8');
   assert.ok(polish.includes('data-site-language="en"') && polish.includes('data-site-language="pl"'));

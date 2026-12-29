@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="{{lang}}"{{dir}}{{style}}>
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0a1c">
+<meta name="description" content="{{desc}}">
+{{seo}}
+<link rel="icon" href="/assets/home/icon.png">
+<link rel="apple-touch-icon" href="/assets/home/icon.png">
+<link rel="preload" as="font" type="font/woff" href="/assets/home/outfit.woff" crossorigin>
+<link rel="stylesheet" href="/assets/site-analytics.css">
+<link rel="stylesheet" href="/assets/home/home.css">
+{{font}}<script defer src="/assets/site-analytics.js"></script>
+<noscript><style>.film,.pan,.stage,.pan-stage{height:auto!important;position:static}.stage>*{position:static}.stage>[aria-hidden],.hint{display:none}.step,.stage .step.dark{visibility:visible;width:auto;color:var(--white);padding:60px 24px}.track{flex-direction:column;width:auto}.art,.deck,.pile{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#cards">{{skip}}</a>
+
+<header class="header" id="top">
+  <a class="brand" dir="ltr" href="#top" aria-label="{{top}}">expiry<i>.</i></a>
+  <nav aria-label="{{menu}}">
+    <a href="#how">{{n1}}</a>
+    <a href="#cards">{{n2}}</a>
+    <a href="#questions">{{n3}}</a>
+  </nav>
+  <details class="lang">
+    <summary aria-label="{{langname}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.500 3.900 5.500 3.900 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3z"/></svg>{{langcode}}</summary>
+    <ul>{{langs}}</ul>
+  </details>
+  <a class="button small" href="{{store}}">{{get}}</a>
+</header>
+{{tip}}<script src="/assets/site-language.js"></script>
+
+<main id="main">
+
+<!-- Фильм: одна закреплённая сцена, время в ней задаёт прокрутка -->
+<section class="film" id="how" aria-label="{{film}}">
+  <div class="stage">
+    <div class="sky" aria-hidden="true"><b class="g violet"></b><b class="g teal"></b><b class="g amber"></b><svg class="rings" viewBox="-500 -500 1000 1000"></svg></div>
+
+    <div class="count" aria-hidden="true"><div class="reel"></div><p><span class="d-many">{{many}}</span><span class="d-one">{{one}}</span></p></div>
+    <div class="objs" aria-hidden="true"></div>
+    <div class="phone" aria-hidden="true"></div>
+    <div class="tickets" aria-hidden="true"></div>
+
+    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="beam" aria-hidden="true"></div>
+    <ul class="reads" aria-hidden="true">{{reads}}</ul>
+
+    <div class="notif" aria-hidden="true">
+      <img src="/assets/home/app-icon.webp" alt="" width="48" height="48">
+      <div><strong>{{n_title}}</strong><span>{{n_text}}</span></div>
+      <time>{{n_now}}</time>
+    </div>
+
+    <div class="till" aria-hidden="true">
+      <p class="till-name">{{shop}}</p>
+      <div class="bars"></div>
+      <p class="till-num">5412345678908</p>
+      <div class="laser"></div>
+      <div class="paid"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{value}}</div>
+    </div>
+
+    <div class="hero step">
+      <h1>{{hero}}</h1>
+      <p>{{hero_p}}</p>
+      <a class="button" href="{{store}}">{{download}}</a>
+      <small>{{iphone}}</small>
+    </div>
+    <p class="hint" data-short="{{scroll}}"><span>{{hint}}</span><i></i></p>
+
+{{steps}}
+  </div>
+</section>
+
+<!-- Панорама: вертикальная прокрутка ведёт ленту вбок -->
+<section class="pan" aria-label="{{pan}}">
+  <div class="pan-stage">
+    <div class="track">
+{{panels}}
+    </div>
+  </div>
+</section>
+
+<section class="cards" id="cards" tabindex="-1">
+  <div class="copy">
+    <h2>{{cards}}</h2>
+    <p>{{c1}}</p>
+    <p>{{c2}}</p>
+  </div>
+  <div class="deck" aria-hidden="true"></div>
+</section>
+
+<section class="maker">
+  <blockquote>{{q}}</blockquote>
+  <p>{{m1}}</p>
+  <p class="who">{{m2}}</p>
+</section>
+
+{{guides}}
+<section class="faq" id="questions">
+  <h2>{{faq}}</h2>
+  <div>
+{{faqs}}
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="pile" aria-hidden="true"></div>
+  <h2>{{final}}</h2>
+  <a class="button" href="{{store}}">{{download}}</a>
+</section>
+</main>
+
+<footer>
+  <a class="brand" dir="ltr" href="#top">expiry<i>.</i></a>
+  <nav aria-label="{{foot}}"><a href="/privacy/">{{priv}}</a><a href="/terms/">{{terms}}</a><a href="mailto:support@getexpiry.me">support@getexpiry.me</a></nav>
+  <p>{{legal}} © 2026 Expiry</p>
+</footer>
+<script>window.EXPIRY={{cfg}}</script>
+<script src="/assets/home/film.js"></script>
+</body>
+</html>

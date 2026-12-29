@@ -4,7 +4,7 @@
   const key = 'expiry.analytics-consent.v1';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const publicPaths = new Set([
-    '/', '/pl/', '/save-coupons-from-screenshots/', '/pl/jak-zapisac-kupon-ze-zrzutu-ekranu/',
+    '/', '/pl/', '/de/', '/fr/', '/es/', '/it/', '/pt-br/', '/ar/', '/ja/', '/save-coupons-from-screenshots/', '/pl/jak-zapisac-kupon-ze-zrzutu-ekranu/',
     '/coupon-expiry-reminders/', '/pl/przypomnienia-o-waznosci-kuponow/',
     '/organize-coupons-vouchers-cards/', '/pl/kupony-bony-karty-w-jednym-miejscu/',
     '/privacy/', '/terms/'
@@ -12,16 +12,21 @@
   // Never run on coupon-token/auth routes, unknown pages or local previews.
   if (!publicPaths.has(location.pathname)) return;
   const production = location.protocol === 'https:' && location.hostname === 'getexpiry.me';
-  const pl = document.documentElement.lang === 'pl';
-  const copy = pl ? {
-    title: 'Pomóż nam ulepszyć Expiry',
-    text: 'Za Twoją zgodą Google Analytics mierzy odwiedziny, źródła ruchu i kliknięcia App Store, używając plików cookie. Bez zgody nie uruchamiamy analityki. Wybór możesz zmienić w dowolnym momencie.',
-    accept: 'Zgadzam się', reject: 'Bez analityki', privacy: 'Prywatność (EN)', settings: 'Ustawienia analityki'
-  } : {
-    title: 'Help us improve Expiry',
-    text: 'With your permission, Google Analytics uses cookies to measure visits, traffic sources and App Store clicks. Analytics stays off without your consent. You can change your choice at any time.',
-    accept: 'Allow analytics', reject: 'No analytics', privacy: 'Privacy', settings: 'Analytics settings'
+  const language = document.documentElement.lang.toLowerCase();
+  const texts = {
+    en: ['Help us improve Expiry', 'With your permission, Google Analytics uses cookies to measure visits, traffic sources and App Store clicks. Analytics stays off without your consent. You can change your choice at any time.', 'Allow analytics', 'No analytics', 'Privacy', 'Analytics settings'],
+    pl: ['Pomóż nam ulepszyć Expiry', 'Za Twoją zgodą Google Analytics mierzy odwiedziny, źródła ruchu i kliknięcia App Store, używając plików cookie. Bez zgody nie uruchamiamy analityki. Wybór możesz zmienić w dowolnym momencie.', 'Zgadzam się', 'Bez analityki', 'Prywatność (EN)', 'Ustawienia analityki'],
+    de: ['Hilf uns, Expiry zu verbessern', 'Mit deiner Einwilligung misst Google Analytics mithilfe von Cookies Besuche, deren Herkunft und Klicks zum App Store. Ohne Einwilligung bleibt die Analyse aus. Du kannst deine Wahl jederzeit ändern.', 'Analyse erlauben', 'Keine Analyse', 'Datenschutz (EN)', 'Analyse-Einstellungen'],
+    fr: ['Aidez-nous à améliorer Expiry', 'Avec votre accord, Google Analytics utilise des cookies pour mesurer les visites, leur provenance et les clics vers l’App Store. Sans votre accord, la mesure reste désactivée. Vous pouvez changer d’avis à tout moment.', 'Autoriser la mesure', 'Sans mesure', 'Confidentialité (EN)', 'Réglages de mesure'],
+    es: ['Ayúdanos a mejorar Expiry', 'Con tu permiso, Google Analytics usa cookies para medir las visitas, su procedencia y los clics al App Store. Sin tu permiso, la analítica queda desactivada. Puedes cambiar tu elección cuando quieras.', 'Permitir analítica', 'Sin analítica', 'Privacidad (EN)', 'Ajustes de analítica'],
+    it: ['Aiutaci a migliorare Expiry', 'Con il tuo consenso, Google Analytics usa i cookie per misurare le visite, la loro provenienza e i clic verso l’App Store. Senza consenso l’analisi resta disattivata. Puoi cambiare scelta in qualsiasi momento.', 'Consenti analisi', 'Nessuna analisi', 'Privacy (EN)', 'Impostazioni analisi'],
+    'pt-br': ['Ajude a melhorar o Expiry', 'Com sua permissão, o Google Analytics usa cookies para medir as visitas, a origem delas e os cliques para a App Store. Sem sua permissão, a análise fica desativada. Você pode mudar sua escolha quando quiser.', 'Permitir análise', 'Sem análise', 'Privacidade (EN)', 'Configurações de análise'],
+    ar: ['ساعدنا على تحسين Expiry', 'بموافقتك، يستخدم Google Analytics ملفات تعريف الارتباط لقياس الزيارات ومصادرها والنقرات إلى App Store. من دون موافقتك يبقى التحليل متوقفًا. يمكنك تغيير اختيارك في أي وقت.', 'السماح بالتحليل', 'بدون تحليل', 'الخصوصية (EN)', 'إعدادات التحليل'],
+    ja: ['Expiryの改善にご協力ください', '同意いただいた場合のみ、Google AnalyticsがCookieを使って訪問数、流入元、App Storeへのクリックを計測します。同意がなければ計測しません。選択はいつでも変更できます。', '計測を許可', '計測しない', 'プライバシー（英語）', '計測の設定']
   };
+  const siteLanguage = Object.hasOwn(texts, language) ? language : 'en';
+  const [title, text, accept, reject, privacy, settingsLabel] = texts[siteLanguage];
+  const copy = {title, text, accept, reject, privacy, settings: settingsLabel};
   let choice = null;
   let started = false;
   let restoreFocus = null;
@@ -140,7 +145,7 @@
     try { url = new URL(anchor.href); } catch { return; }
     if (url.protocol !== 'https:' || url.hostname !== 'apps.apple.com' || !/\/id6780260457(?:\/|$)/.test(url.pathname)) return;
     window.gtag('event', 'app_store_click', {
-      send_to: id, store: 'app_store', site_language: pl ? 'pl' : 'en',
+      send_to: id, store: 'app_store', site_language: siteLanguage,
       cta_location: anchor.closest('header') ? 'header' : anchor.closest('.hero') ? 'hero'
         : anchor.closest('.final-cta') ? 'footer_cta' : 'content', transport_type: 'beacon'
     });

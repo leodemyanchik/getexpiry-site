@@ -95,6 +95,18 @@ test('Polish copy and local previews do not send data', () => {
   const p = setup({lang: 'pl', host: 'localhost'}); assert.ok(p.elements[0].innerHTML.includes('Bez analityki'));
   p.choose('granted'); assert.equal(p.scripts.length, 0);
 });
+test('every homepage language has its own consent copy, event label and clean page URL', () => {
+  const seen = new Set();
+  for (const {route, lang} of require('./seo-pages.cjs').filter(p => p.topic === 'home')) {
+    const p = setup({route, lang}); assert.equal(p.elements[0].hidden, false); assert.equal(p.scripts.length, 0, lang);
+    const text = p.elements[0].innerHTML;
+    assert.ok(!seen.has(text) && !text.includes('undefined'), lang); seen.add(text);
+    assert.ok(text.includes('data-consent="denied"') && text.includes('data-consent="granted"'));
+    p.choose('granted'); p.click('https://apps.apple.com/app/id6780260457');
+    assert.equal(events(p).find(e => e[1] === 'app_store_click')[2].site_language, lang.toLowerCase());
+    assert.equal(events(p).find(e => e[0] === 'config')[2].page_location, `https://getexpiry.me${route}`);
+  }
+});
 test('private/unknown routes excluded even if script accidentally embedded', () => {
   for (const route of ['/c/', '/c/token', '/auth/confirmed/', '/unknown/']) {
     const p = setup({route, stored: saved('granted')}); assert.equal(p.scripts.length, 0); assert.equal(p.elements.length, 0);

@@ -1,54 +1,203 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f7f3">
-<meta name="google-site-verification" content="TT_KrtZv8TBBGbI5a-uX5AQjk9IeJ6hH_yXtuF1jxgo" />
+<meta charset="utf-8">
 <title>Loyalty Card &amp; Coupon Wallet for iPhone — Expiry</title>
-<meta name="description" content="Keep loyalty cards and shopping codes at hand. Save your coupons and vouchers, share coupons by link, and get expiry reminders. Expiry for iPhone.">
-<link rel="canonical" href="https://getexpiry.me/"><meta property="og:title" content="Expiry — Cards at hand. Coupons on time."><meta property="og:description" content="Your loyalty cards, coupons and vouchers in one app. Show your code at checkout and get a reminder before coupons expire."><meta property="og:type" content="website"><meta property="og:url" content="https://getexpiry.me/"><meta property="og:image" content="https://getexpiry.me/assets/app_icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0a1c">
+<meta name="description" content="Keep coupons, gift cards and loyalty cards in one place on your iPhone, and get a reminder before they expire.">
+<meta name="google-site-verification" content="TT_KrtZv8TBBGbI5a-uX5AQjk9IeJ6hH_yXtuF1jxgo">
+<link rel="canonical" href="https://getexpiry.me/">
 <link rel="alternate" hreflang="en" href="https://getexpiry.me/">
 <link rel="alternate" hreflang="pl" href="https://getexpiry.me/pl/">
+<link rel="alternate" hreflang="de" href="https://getexpiry.me/de/">
+<link rel="alternate" hreflang="fr" href="https://getexpiry.me/fr/">
+<link rel="alternate" hreflang="es" href="https://getexpiry.me/es/">
+<link rel="alternate" hreflang="it" href="https://getexpiry.me/it/">
+<link rel="alternate" hreflang="pt-BR" href="https://getexpiry.me/pt-br/">
+<link rel="alternate" hreflang="ar" href="https://getexpiry.me/ar/">
+<link rel="alternate" hreflang="ja" href="https://getexpiry.me/ja/">
 <link rel="alternate" hreflang="x-default" href="https://getexpiry.me/">
-<meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="pl_PL">
-<link rel="icon" href="/assets/app_icon.png"><link rel="stylesheet" href="/assets/landing.css">
-<link rel="stylesheet" href="/assets/guides.css">
+<meta property="og:title" content="Loyalty Card &amp; Coupon Wallet for iPhone — Expiry">
+<meta property="og:description" content="Keep coupons, gift cards and loyalty cards in one place on your iPhone, and get a reminder before they expire.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getexpiry.me/">
+<meta property="og:image" content="https://getexpiry.me/assets/home/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/home/icon.png">
+<link rel="apple-touch-icon" href="/assets/home/icon.png">
+<link rel="preload" as="font" type="font/woff" href="/assets/home/outfit.woff" crossorigin>
 <link rel="stylesheet" href="/assets/site-analytics.css">
+<link rel="stylesheet" href="/assets/home/home.css">
 <script defer src="/assets/site-analytics.js"></script>
-</head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap header"><a class="brand" href="/" aria-label="Expiry home"><img src="/assets/app_icon.png" width="36" height="36" alt="">expiry<span>.</span></a><nav class="main-nav" aria-label="Main navigation"><a href="#how">How it works</a><a href="#wallet">Cards &amp; vouchers</a><a href="#questions">Questions</a></nav><div class="header-actions"><nav class="language-switch" aria-label="Language"><a href="/" lang="en" data-site-language="en" aria-current="page" aria-label="English homepage">EN</a><a href="/pl/" lang="pl" hreflang="pl" data-site-language="pl" aria-label="Polska strona główna">PL</a></nav><a class="button small" href="https://apps.apple.com/app/id6780260457">Get Expiry ↗</a></div></header>
-<aside class="wrap language-prompt" data-language-prompt hidden lang="pl" aria-labelledby="language-prompt-title">
-  <span class="language-prompt-badge" aria-hidden="true">PL</span>
-  <div class="language-prompt-copy"><strong id="language-prompt-title">Czytasz po polsku?</strong><p>Expiry ma też polską stronę. Wybierz język — zapamiętamy Twój wybór.</p></div>
-  <div class="language-prompt-actions"><a class="button small" href="/pl/" hreflang="pl" data-site-language="pl">Przejdź na polską wersję <span aria-hidden="true">↗</span></a><button type="button" lang="en" data-site-language="en">Stay in English</button></div>
+<noscript><style>.film,.pan,.stage,.pan-stage{height:auto!important;position:static}.stage>*{position:static}.stage>[aria-hidden],.hint{display:none}.step,.stage .step.dark{visibility:visible;width:auto;color:var(--white);padding:60px 24px}.track{flex-direction:column;width:auto}.art,.deck,.pile{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#cards">Skip the animation</a>
+
+<header class="header" id="top">
+  <a class="brand" dir="ltr" href="#top" aria-label="Expiry, back to top">expiry<i>.</i></a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#cards">Loyalty cards</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <details class="lang">
+    <summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.500 3.900 5.500 3.900 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3z"/></svg>EN</summary>
+    <ul><li><a href="/" lang="en" hreflang="en" data-site-language="en" aria-current=page>English</a></li><li><a href="/pl/" lang="pl" hreflang="pl" data-site-language="pl">Polski</a></li><li><a href="/de/" lang="de" hreflang="de" data-site-language="de">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" data-site-language="fr">Français</a></li><li><a href="/es/" lang="es" hreflang="es" data-site-language="es">Español</a></li><li><a href="/it/" lang="it" hreflang="it" data-site-language="it">Italiano</a></li><li><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR" data-site-language="pt-br">Português</a></li><li><a href="/ar/" lang="ar" hreflang="ar" data-site-language="ar" dir=rtl>العربية</a></li><li><a href="/ja/" lang="ja" hreflang="ja" data-site-language="ja">日本語</a></li></ul>
+  </details>
+  <a class="button small" href="https://apps.apple.com/app/id6780260457">Get Expiry</a>
+</header>
+<aside class="lang-tip" data-language-prompt hidden>
+  <p lang="pl">Ta strona jest też po polsku.</p>
+  <a class="button small" href="/pl/" lang="pl" data-site-language="pl">Otwórz po polsku</a><button type="button" lang="en" data-site-language="en">Stay in English</button>
 </aside>
 <script src="/assets/site-language.js"></script>
-<main id="main" tabindex="-1">
-<section class="hero wrap"><div><p class="eyebrow">YOUR CARD &amp; COUPON WALLET FOR IPHONE</p><h1>Cards at hand.<br><em>Coupons on time.</em></h1><p class="intro">Your loyalty card at checkout. Your voucher for next time. Your coupon before it expires. Keep the codes you already have in Expiry — with reminders for the dates that matter.</p><a class="button" href="https://apps.apple.com/app/id6780260457">Download on the App Store <span aria-hidden="true">↗</span></a><p class="micro">Made for iPhone · English, Polish &amp; Russian</p></div>
-<div class="hero-art" role="img" aria-label="Illustration of a saved discount coupon, a paper voucher and an expiry reminder"><div class="orbit"></div><span class="art-caption">LESS “OH NO”. MORE “NICE.”</span><div class="paper"><span>A LITTLE SOMETHING<br>FOR NEXT TIME</span><strong>€10<small>OFF</small></strong><hr><span>YOUR NEXT PURCHASE</span><div class="barcode"></div><span>DON’T FORGET ME.</span></div><div class="coupon"><div class="coupon-top"><b class="shop">S</b><span>Saved for later<small>Online coupon</small></span><b>✓</b></div><p>20<span>% off</span></p><div class="coupon-bottom">Ready when you are.<span>3 days left</span></div></div><div class="notification"><span class="bell" aria-hidden="true">↳</span><div><strong>A little reminder.</strong><p>Your coupon expires tomorrow.</p></div><small>now</small></div><span class="art-note">Illustrative coupon examples</span></div></section>
-<div class="strip"><div class="wrap"><span>Loyalty cards</span><b aria-hidden="true">✳</b><span>Paper coupons</span><b aria-hidden="true">✳</b><span>Deposit vouchers</span><b aria-hidden="true">✳</b><span>Promo codes</span></div></div>
-<section class="wrap cards-feature" id="cards" aria-labelledby="cards-title">
-  <div><p class="eyebrow release-label">AVAILABLE NOW</p><h2 id="cards-title">Your cards.<br>Their own space.</h2><p>Loyalty and membership cards have their own <strong>Cards</strong> tab. Browse the grid, search by shop and pin your favourites at the top — so the right card is easier to find.</p></div>
-  <div class="cards-benefits"><div><h3>Find your card.</h3><p>Search by shop, or keep your most-used cards at the top.</p></div><div><h3>Tap. Show the code.</h3><p>Open a card to view its saved barcode, QR code or card number, even offline.</p></div><p class="feature-note">Find loyalty and membership cards in Cards. Coupons, vouchers, gift cards and store credit stay in the Coupons tab.</p></div>
+
+<main id="main">
+
+<!-- Фильм: одна закреплённая сцена, время в ней задаёт прокрутка -->
+<section class="film" id="how" aria-label="The journey of one coupon">
+  <div class="stage">
+    <div class="sky" aria-hidden="true"><b class="g violet"></b><b class="g teal"></b><b class="g amber"></b><svg class="rings" viewBox="-500 -500 1000 1000"></svg></div>
+
+    <div class="count" aria-hidden="true"><div class="reel"></div><p><span class="d-many">days left</span><span class="d-one">day left</span></p></div>
+    <div class="objs" aria-hidden="true"></div>
+    <div class="phone" aria-hidden="true"></div>
+    <div class="tickets" aria-hidden="true"></div>
+
+    <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="beam" aria-hidden="true"></div>
+    <ul class="reads" aria-hidden="true"><li>IKEA</li><li>$30 off</li><li>Expires Dec 22</li></ul>
+
+    <div class="notif" aria-hidden="true">
+      <img src="/assets/home/app-icon.webp" alt="" width="48" height="48">
+      <div><strong>IKEA coupon expires tomorrow</strong><span>$30 off. Tap to show the code.</span></div>
+      <time>now</time>
+    </div>
+
+    <div class="till" aria-hidden="true">
+      <p class="till-name">IKEA</p>
+      <div class="bars"></div>
+      <p class="till-num">5412345678908</p>
+      <div class="laser"></div>
+      <div class="paid"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>$30 off</div>
+    </div>
+
+    <div class="hero step">
+      <h1><span class="ln"><span>Never waste</span></span> <span class="ln soft"><span>a coupon again.</span></span></h1>
+      <p>Expiry keeps your coupons, gift cards and loyalty cards together, and reminds you before they expire.</p>
+      <a class="button" href="https://apps.apple.com/app/id6780260457">Download on the App Store</a>
+      <small>For iPhone</small>
+    </div>
+    <p class="hint" data-short="Scroll"><span>Scroll to follow one coupon to the checkout</span><i></i></p>
+
+    <div class="step side" data-in="1.12" data-out="2.64">
+      <h2><span class="ln"><span>Take a photo</span></span> <span class="ln soft"><span>of the coupon.</span></span></h2>
+      <p>Expiry reads the shop, the amount and the expiry date. You check them before saving.</p>
+    </div>
+    <div class="step side" data-in="2.78" data-out="4.32">
+      <h2><span class="ln"><span>It joins</span></span> <span class="ln soft"><span>all the others.</span></span></h2>
+      <p>Coupons, vouchers and gift cards sit in one list. The ones that run out first are at the top.</p>
+    </div>
+    <div class="step side" data-in="4.5" data-out="6.3">
+      <h2><span class="ln"><span>Get a reminder</span></span> <span class="ln soft"><span>before it expires.</span></span></h2>
+      <p>It comes a day before. You can also pick your own date and time.</p>
+    </div>
+    <div class="step side dark" data-in="6.93" data-out="7.72">
+      <h2><span class="ln"><span>Scan it</span></span> <span class="ln soft"><span>at checkout.</span></span></h2>
+      <p>The code fills the screen, ready for the cashier.</p>
+    </div>
+    <div class="step side" data-in="8.12" data-out="99">
+      <h2><span class="ln"><span>$30 saved,</span></span> <span class="ln soft"><span>not forgotten.</span></span></h2>
+      <p>Mark the coupon as used, and Expiry adds it to your total savings.</p>
+    </div>
+  </div>
 </section>
-<section class="wrap section" id="how"><div class="section-heading"><p class="eyebrow">FROM “I’LL SAVE THAT” TO ACTUALLY USING IT</p><h2>A small habit.<br>A little more saved.</h2><p>No more digging through your camera roll at the checkout.</p></div><div class="steps">
-<article><div class="visual capture" aria-hidden="true"><div class="scan"><span>YOUR COUPON</span><b>15% OFF</b><i></i></div><small>Photo or screenshot</small></div><h3><span>01</span>Save it in a snap.</h3><p>Import a photo or screenshot. AI helps read the details — you check them before saving. Prefer typing? Add it manually.</p></article>
-<article><div class="visual organize" aria-hidden="true"><div><b>%</b><span>Email discount<small>Online · 20% off</small></span><i>✓</i></div><div><b>↺</b><span>Deposit voucher<small>In-store · 8.50 zł</small></span><i>✓</i></div><div><b>+</b><span>Next-shop coupon<small>In-store · €10 off</small></span><i>✓</i></div></div><h3><span>02</span>Find it in one place.</h3><p>Keep your vouchers, barcodes, QR codes and promo codes together. Pull up the right code when you need it.</p></article>
-<article><div class="visual remember" aria-hidden="true"><div class="calendar"><small>A LITTLE HEADS-UP</small><strong>Tomorrow</strong><p>Use your coupon before it expires.</p><span>✓ Reminder set</span></div></div><h3><span>03</span>Beat the expiry date.</h3><p>Get a reminder before time runs out. Use the coupon, then mark it as used. One less thing to keep in your head.</p></article></div></section>
-<section class="wrap guide-callout" aria-labelledby="guide-heading"><div><p class="eyebrow">A SCREENSHOT IS JUST THE START</p><h2 id="guide-heading">From your inbox.<br>Into your coupon wallet.</h2><p>Save an email coupon as a screenshot, import it, then check the details. Our guide walks you through both ways to add it on iPhone.</p></div><a class="button" href="/save-coupons-from-screenshots/">Read the screenshot guide <span aria-hidden="true">↗</span></a></section>
-<section class="wrap section home-guides" aria-labelledby="more-guides-title"><div class="section-heading"><p class="eyebrow">SAVE. ORGANIZE. REMEMBER.</p><h2 id="more-guides-title">Make your wallet useful.</h2><p>Practical instructions for the coupons, vouchers and cards you already have.</p></div><div class="guide-links"><a href="/coupon-expiry-reminders/"><span>Set an expiry reminder</span><span aria-hidden="true">↗</span></a><a href="/organize-coupons-vouchers-cards/"><span>Organize coupons & cards</span><span aria-hidden="true">↗</span></a></div></section>
-<section class="wrap section wallet-section" id="wallet"><div class="section-heading"><p class="eyebrow">MORE THAN A COUPON FOLDER</p><h2>Different little things.<br>One useful place.</h2><p>A discount for next time. A gift from someone. The card you always need at checkout. Keep them together in Expiry.</p></div><div class="wallet-types"><article><h3>Coupons</h3><p>Paper discounts, email offers and promo codes.</p></article><article><h3>Vouchers</h3><p>Shopping vouchers and bottle-return receipts.</p></article><article><h3>Gift cards</h3><p>Keep the code and, if you know it, the value.</p></article><article><h3>Loyalty cards</h3><p>Your store barcode or QR code, ready to show.</p></article><article><h3>Membership cards</h3><p>A handy place for membership codes and details.</p></article><article><h3>Store credit</h3><p>Save a credit or return voucher for your next visit.</p></article></div><p class="feature-note">Not everything expires. Cards can be saved without a discount or expiry date; reminders are for items with a date to remember.</p></section>
-<section class="wrap share-feature" id="sharing"><div><p class="eyebrow">A LITTLE SAVING, PASSED ON</p><h2>Not using that coupon?<br>Send it to someone.</h2><p>Share a coupon by link. The recipient can view its code in a browser, or open it in Expiry and save a copy.</p><p class="feature-note">Anyone with the link can see the code. Check whether the shop allows sharing; a single-use coupon can only be redeemed once.</p><a class="text-link" href="https://apps.apple.com/app/id6780260457">Get Expiry for iPhone ↗</a></div><div class="share-example" aria-label="Illustrative coupon sharing example"><span class="example-label">ILLUSTRATIVE EXAMPLE</span><div class="share-message"><span>A coupon for you</span><strong>20% off</strong><p>Thought you might use this.</p><span class="link-preview">getexpiry.me · View coupon</span></div><div class="share-reply">Thanks! I’ll save it for later.</div></div></section>
-<section class="wrap story"><div class="quote" aria-hidden="true">“</div><p class="eyebrow">BUILT FOR A VERY FAMILIAR PROBLEM</p><h2>The best discount is the one<br>you remember to use.</h2><p>Expiry started with paper coupons and screenshots I kept forgetting about. So I built a simple place to keep them — with a nudge before they expire.</p><span class="signature">Leonid <span>· Maker of Expiry</span></span></section>
-<section class="wrap section faq" id="questions"><div><p class="eyebrow">GOOD TO KNOW</p><h2>A few quick<br>answers.</h2><a class="text-link" href="mailto:support@getexpiry.me">Ask us something else ↗</a></div><div class="faq-list">
-<details><summary>Does Expiry find new discounts?</summary><p>No — it helps you organize coupons and vouchers you already have. Think paper coupons, discounts from your inbox, and saved screenshots.</p></details>
-<details><summary>Is it only for bottle-return vouchers?</summary><p>Not at all. Deposit vouchers are one useful example. You can also save shopping coupons, discount vouchers and plain promo codes.</p></details>
-<details><summary>Can I save a card without a discount or expiry date?</summary><p>Yes. Loyalty and membership cards do not need either. Gift cards, vouchers and store credit can also be saved without a value or expiry date. Coupons still need a discount and expiry date.</p></details>
-<details><summary>Where do I find my loyalty cards?</summary><p>Open the Cards tab for loyalty and membership cards. Search by shop or pin your favourites at the top, then tap a card to view its saved code, even offline. Coupons, vouchers, gift cards and store credit are in the Coupons tab; use its type filter to narrow that list.</p></details>
-<details><summary>Does someone need Expiry to view a shared coupon?</summary><p>No. They can view the code in a browser. To keep a copy in their own wallet, they can open it in Expiry. The shop’s original conditions still apply, and sharing does not make a single-use code reusable.</p></details>
-<details><summary>Can I throw away the paper coupon?</summary><p>Keep the original until you know the retailer accepts a digital code. Expiry stores your coupon, but each shop decides how it can be redeemed. Always check its terms.</p></details>
-<details><summary>Do I need to check the scanned details?</summary><p>Yes. Recognition can make mistakes. Review the amount, code and expiry date before saving, and check any minimum spend or other conditions on the original coupon.</p></details>
-<details><summary>Which devices and languages are supported?</summary><p>Expiry is available on the App Store for iPhone. The app includes English, Polish and Russian. There is no Android version at the moment.</p></details></div></section>
-<section class="wrap final-cta"><p class="eyebrow">ONE APP. TWO USEFUL HABITS.</p><h2>Your cards at checkout.<br>Your coupons before expiry.</h2><a class="button" href="https://apps.apple.com/app/id6780260457">Get Expiry for iPhone ↗</a><p>Already on the App Store. Save your first card or coupon.</p></section>
-</main><footer class="wrap"><a class="brand" href="/">expiry<span>.</span></a><span>Small reminders. Useful savings.</span><nav aria-label="Footer"><a href="/save-coupons-from-screenshots/">Screenshot guide</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:support@getexpiry.me">Support</a></nav><small>© 2026 Expiry</small></footer>
-</body></html>
+
+<!-- Панорама: вертикальная прокрутка ведёт ленту вбок -->
+<section class="pan" aria-label="More ways to use Expiry">
+  <div class="pan-stage">
+    <div class="track">
+      <article class="panel p-mail">
+        <div class="copy"><h2>Straight from <span class="soft">your inbox.</span></h2><p>Forward a voucher email to your own Expiry address. Check the draft, then save it.</p></div>
+        <div class="art" aria-hidden="true"></div>
+      </article>
+      <article class="panel p-ten">
+        <div class="copy"><h2>Ten photos <span class="soft">in one go.</span></h2><p>A drawer full of coupons takes one import. Each photo becomes its own coupon or card.</p></div>
+        <div class="art" aria-hidden="true"></div>
+      </article>
+      <article class="panel p-home">
+        <div class="copy"><h2>Right on your <span class="soft">Home Screen.</span></h2><p>Widgets show what runs out next and keep your loyalty barcode one glance away.</p></div>
+        <div class="art" aria-hidden="true"></div>
+      </article>
+      <article class="panel p-fam">
+        <div class="copy"><h2>Share with <span class="soft">your family.</span></h2><p>They see only the cards and coupons you share. Everything else stays yours.</p></div>
+        <div class="art" aria-hidden="true"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cards" id="cards" tabindex="-1">
+  <div class="copy">
+    <h2>Loyalty cards <span class="soft">have their own place.</span></h2>
+    <p>Search by shop or pin your favourites to the top. Tap a card to show its barcode, QR code or number, even offline.</p>
+    <p>Cards need no discount and no expiry date.</p>
+  </div>
+  <div class="deck" aria-hidden="true"></div>
+</section>
+
+<section class="maker">
+  <blockquote>The best discount is the one you remember to use.</blockquote>
+  <p>Expiry started with paper coupons and screenshots I kept forgetting about. So I built a simple place to keep them, with a nudge before they expire.</p>
+  <p class="who">Leonid, maker of Expiry</p>
+</section>
+
+<section class="guides" aria-labelledby="guides-title">
+  <h2 id="guides-title">Guides</h2>
+  <ul>
+    <li><a href="/save-coupons-from-screenshots/"><b>Save a coupon from a screenshot</b><span>Two ways to add an email coupon on iPhone</span></a></li>
+    <li><a href="/coupon-expiry-reminders/"><b>Set an expiry reminder</b><span>Choose the day and time that suit you</span></a></li>
+    <li><a href="/organize-coupons-vouchers-cards/"><b>Organize coupons and cards</b><span>What goes where, and how to find it fast</span></a></li>
+  </ul>
+</section>
+
+<section class="faq" id="questions">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Is Expiry free?</summary><p>You can save five cards or coupons for free. Expiry Pro removes the limit. It is one purchase, with no automatic charges.</p></details>
+    <details><summary>Does Expiry find new discounts?</summary><p>No. It helps you organize the coupons and vouchers you already have: paper ones, offers from your inbox and saved screenshots.</p></details>
+    <details><summary>Do I need to check the scanned details?</summary><p>Yes. Recognition can make mistakes. Review the amount, code and expiry date before saving, and check any minimum spend on the original coupon.</p></details>
+    <details><summary>Can I throw away the paper coupon?</summary><p>Keep the original until you know the shop accepts a digital code. Each shop decides how its coupons can be redeemed.</p></details>
+    <details><summary>Does someone need Expiry to view a shared coupon?</summary><p>No. They can open the link and see the code in a browser. A single-use code still works only once.</p></details>
+    <details><summary>Which devices are supported?</summary><p>Expiry is available for iPhone, in more than 40 languages. There is no Android version at the moment.</p></details>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="pile" aria-hidden="true"></div>
+  <h2>Save your first coupon <span class="soft">before it runs out.</span></h2>
+  <a class="button" href="https://apps.apple.com/app/id6780260457">Download on the App Store</a>
+</section>
+</main>
+
+<footer>
+  <a class="brand" dir="ltr" href="#top">expiry<i>.</i></a>
+  <nav aria-label="Footer"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:support@getexpiry.me">support@getexpiry.me</a></nav>
+  <p>Coupons and cards on this page are examples. Expiry is not affiliated with the shops shown. © 2026 Expiry</p>
+</footer>
+<script>window.EXPIRY={"base":"/assets/home/","rtl":false,"screens":["screen-coupons.webp","screen-reminders.webp"],"rows":[[205,276],[277,361],[416,499],[500,584]],"tickets":[{"n":"IKEA","id":"ikea","p":"armchair","v":"$30 off","d":"Expires Dec 22","a":"Show for Checkout","c":["#132d55","#0c4574"]},{"n":"Starbucks","id":"starbucks","p":"starbucks","v":"25% off","d":"Any handcrafted drink","a":"Show for Checkout","c":["#0d5f4b","#0b302b"]},{"n":"H&M","id":"hm","p":"hoodie","v":"20% off","d":"Selected clothing","a":"Copy Code","c":["#28233f","#493866"]},{"n":"Burger King","id":"burgerking","p":"burger","v":"$5 off","d":"Any Whopper meal","a":"Show for Checkout","c":["#582014","#8a2c1d"]}],"deck":[["Target","target","#d01226","#8c0718"],["CVS","cvs","#cc1a1a","#7f0b12"],["Costco","costco","#0a5fb0","#0a356b"],["Kroger","kroger","#1d4fa0","#10295e"],["IKEA Family","ikea","#0b66b4","#083e75"]],"paper":["$30","off your next purchase","Valid until 22.12.2026"],"mail":["to me, 9:41","Your 20% off coupon is here","Forward"],"scraps":[["Target","$30"],["Best Buy","$5"],["H&M","20%"],["Kroger","$5"],["CVS","15%"],["Walgreens","$10"],["Zara","25%"],["Aldi","$3"],["Costco","10%"],["IKEA","$30"]],"widget":["Expiring soon","tomorrow","in 3 days","in 7 days","Loyalty card"],"off":["−$30","−25%","−20%","−$5"],"card":["IKEA Family","ikea"],"family":["L","A","M"],"shared":["Shared by Anna","Shared by Mark"]}</script>
+<script src="/assets/home/film.js"></script>
+</body>
+</html>

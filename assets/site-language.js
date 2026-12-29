@@ -3,9 +3,20 @@
 
   // A device-only preference: no cookies, requests, geolocation or redirects.
   const key = 'expiry.site-language.v1';
+  // Shown on the English homepage to people whose browser asks for one of these first.
+  const offers = {
+    pl: ['Ta strona jest też po polsku.', 'Otwórz po polsku'],
+    de: ['Diese Seite gibt es auch auf Deutsch.', 'Auf Deutsch öffnen'],
+    fr: ['Cette page existe aussi en français.', 'Ouvrir en français'],
+    es: ['Esta página también está en español.', 'Abrir en español'],
+    it: ['Questa pagina è anche in italiano.', 'Apri in italiano'],
+    'pt-br': ['Esta página também está em português.', 'Abrir em português'],
+    ar: ['هذه الصفحة متاحة بالعربية أيضًا.', 'افتح بالعربية'],
+    ja: ['このページは日本語でもご覧いただけます。', '日本語で開く']
+  };
   const prompt = document.querySelector('[data-language-prompt]');
   let choice = null;
-  const valid = value => value === 'en' || value === 'pl';
+  const valid = value => value === 'en' || Object.hasOwn(offers, value);
 
   function readChoice() {
     try {
@@ -17,22 +28,35 @@
     }
   }
 
-  function prefersPolish() {
+  // The first supported language wins, so an English browser with a backup PL stays English.
+  function preferred() {
     const languages = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages : [navigator.language];
     for (const language of languages) {
       if (typeof language !== 'string') continue;
       const base = language.toLowerCase().split('-')[0];
-      // Respect the first supported language, not an English browser's backup PL.
-      if (base === 'en' || base === 'pl') return base === 'pl';
+      const code = base === 'pt' ? 'pt-br' : base;
+      if (valid(code)) return code;
     }
-    return false;
+    return 'en';
   }
 
   function refresh() {
     choice = readChoice();
-    if (prompt) {
-      prompt.hidden = document.documentElement.lang !== 'en' || Boolean(choice) || !prefersPolish();
+    if (!prompt) return;
+    const code = preferred();
+    prompt.hidden = document.documentElement.lang !== 'en' || Boolean(choice) || code === 'en';
+    if (prompt.hidden) return;
+    const [text, action] = offers[code];
+    const line = prompt.querySelector('p');
+    const link = prompt.querySelector('a');
+    line.textContent = text;
+    link.textContent = action;
+    link.href = `/${code}/`;
+    link.dataset.siteLanguage = code;
+    for (const element of [line, link]) {
+      element.lang = code === 'pt-br' ? 'pt-BR' : code;
+      element.dir = code === 'ar' ? 'rtl' : 'ltr';
     }
   }
 
@@ -44,9 +68,7 @@
     choice = control.dataset.siteLanguage;
     try { window.localStorage.setItem(key, choice); } catch { /* Navigation still works. */ }
     if (prompt) prompt.hidden = true;
-    if (restoreFocus) {
-      document.querySelector(`.language-switch a[data-site-language="${document.documentElement.lang}"]`)?.focus();
-    }
+    if (restoreFocus) document.querySelector('.lang summary')?.focus();
     // Language links navigate normally, including keyboard and open-in-new-tab.
   });
 

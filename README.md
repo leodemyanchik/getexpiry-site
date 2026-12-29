@@ -1,16 +1,37 @@
 # Expiry website
 
-Static landing page for the released iPhone app. No build step. The coupon-sharing page uses vendored browser JavaScript.
+Static landing page for the released iPhone app. No build step except the homepage generator below. The coupon-sharing page uses vendored browser JavaScript.
 
 ## Local preview
 
 Run `python -m http.server 8765 --bind 127.0.0.1` from this directory and open http://127.0.0.1:8765/.
 
+## Homepage (redesigned 2026-12-29)
+
+The homepage is one scroll-driven page in nine languages: `/`, `/pl/`, `/de/`,
+`/fr/`, `/es/`, `/it/`, `/pt-br/`, `/ar/` (right to left) and `/ja/`, each with
+shops of its own market.
+
+- Generated: edit `tools/home/langs.py` (texts, shops) or `tools/home/template.html`
+  (markup, metadata), then run `python tools/home/build.py`. Do not edit the nine
+  `index.html` files by hand.
+- `assets/home/`: `home.css`, `film.js` (scroll scenes, no libraries), pictures,
+  shop logos, subset fonts, `og.jpg` for link previews. No external requests.
+- The Arabic and Japanese fonts contain only the characters used in `langs.py`;
+  after changing those texts check that no character is missing.
+- Reduced motion shows still scenes; without JavaScript the texts stay readable.
+- `site-language.js` offers the visitor's language on the English page only.
+  `site-analytics.js` has consent texts in all nine languages; consent rules are
+  the same as before.
+- Guides, privacy, terms, `/c/` and `/auth/` keep the design described below.
+- Checks: `tests/seo.test.cjs`, `tests/site-language.test.cjs`,
+  `tests/site-analytics.test.cjs`, `tests/landing.test.cjs` (needs Playwright).
+
 ## Design (September 2026)
 
 Light editorial direction: warm off-white, dark ink, Expiry purple, Outfit headings and DM Sans body text (Google Fonts with system fallbacks). UI/UX Pro Max guidance informed hierarchy, clear download actions, keyboard focus, reduced motion and responsive layout. Brand purple intentionally replaces the search tool's generic pink recommendation.
 
-- Landing: `index.html` and `assets/landing.css`.
+- `assets/landing.css` now serves the guides; the homepage has its own styles (see above).
 - All download links use App Store ID 6780260457; no TestFlight CTA.
 - Coupon visuals are labeled CSS illustrations, not actual app screenshots or user records.
 - Legal pages and auth handoff use `assets/pages.css`, sharing the landing's palette and typography. Legal text and auth callback script remain unchanged.
