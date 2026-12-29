@@ -27,7 +27,9 @@ shops of its own market.
   (same colors, fonts, header and buttons). Each guide topic has its own glow and
   objects, chosen by `data-guide-topic` on `<body>`. Check: `tests/inner-pages.test.cjs`
   (needs Playwright).
-- `/c/` and `/auth/` keep the design described below. Both are in all 43 app
+- `/c/` (shared coupon) and `/auth/confirmed/` have the same look in their own small
+  file, `assets/app-pages.css`, with fonts that cover more letters. The coupon code
+  always stays black on white so that scanners read it. Both are in all 43 app
   languages (45 versions: two Chinese, two Portuguese). Texts: `c/words.js` and
   `auth/confirmed/words.js`; language names, browser language matching and
   right-to-left: `assets/app-languages.js`. A new app language needs an entry in
@@ -35,15 +37,13 @@ shops of its own market.
 - Checks: `tests/seo.test.cjs`, `tests/site-language.test.cjs`,
   `tests/site-analytics.test.cjs`, `tests/landing.test.cjs` (needs Playwright).
 
-## Design (September 2026)
+## Design (September 2026, replaced in December 2026)
 
-Light editorial direction: warm off-white, dark ink, Expiry purple, Outfit headings and DM Sans body text (Google Fonts with system fallbacks). UI/UX Pro Max guidance informed hierarchy, clear download actions, keyboard focus, reduced motion and responsive layout. Brand purple intentionally replaces the search tool's generic pink recommendation.
+History: no page uses this design any more. Light editorial direction: warm off-white, dark ink, Expiry purple, Outfit headings and DM Sans body text (Google Fonts with system fallbacks). UI/UX Pro Max guidance informed hierarchy, clear download actions, keyboard focus, reduced motion and responsive layout. Brand purple intentionally replaces the search tool's generic pink recommendation.
 
-- `assets/landing.css` now serves only `/auth/confirmed/` through `assets/pages.css`; other pages have new styles (see above).
 - All download links use App Store ID 6780260457; no TestFlight CTA.
 - Coupon visuals are labeled CSS illustrations, not actual app screenshots or user records.
-- Legal pages and auth handoff use `assets/pages.css`, sharing the landing's palette and typography. Legal text and auth callback script remain unchanged.
-- The September redesign added no analytics. Public pages now have consent-gated GA4 (October 2026); coupon-sharing/auth routes remain excluded. External Google Fonts was already used by the website. See `docs/website-analytics.md`.
+- The September redesign added no analytics. Public pages now have consent-gated GA4 (October 2026); coupon-sharing/auth routes remain excluded. No page loads Google Fonts now. See `docs/website-analytics.md`.
 - The published homepage was originally English; a Polish homepage is now
   available at `/pl/` (see the first SEO expansion below). App language
   support does not imply that all website routes are translated.

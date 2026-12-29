@@ -4,18 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Email Confirmed — Expiry</title>
-    <link rel="icon" type="image/png" href="/assets/app_icon.png" />
-    <link rel="stylesheet" href="/assets/pages.css" />
+    <meta name="theme-color" content="#0d0a1c" />
+    <link rel="icon" href="/assets/home/icon.png" />
+    <link rel="stylesheet" href="/assets/app-pages.css" />
   </head>
   <body>
-    <main class="card">
-      <a class="logo" href="/" aria-label="Expiry home"><img src="/assets/app_icon.png" width="36" height="36" alt="" />expiry</a>
-      <div class="success-icon" aria-hidden="true">↗</div>
+    <header><a class="brand" href="/" aria-label="Expiry home">expiry<span>.</span></a></header>
+    <main class="done">
+      <img src="/assets/home/app-icon-large.webp" width="112" height="112" alt="" />
       <h1 id="title">Continue in Expiry</h1>
       <p class="subtitle" id="subtitle">
         Open the Expiry app to finish securely.
       </p>
-      <a href="io.supabase.expiry://auth/callback" class="btn-primary" id="btn"
+      <a href="io.supabase.expiry://auth/callback" class="button" id="btn"
         >Open Expiry</a
       >
       <p class="hint" id="hint">

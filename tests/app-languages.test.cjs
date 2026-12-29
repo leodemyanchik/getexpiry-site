@@ -30,13 +30,17 @@ const coupon = {store_name: 'Example Store', discount_type: 'amount', discount_v
     [['zh-CN'], 'zh-Hans'], [['pt'], 'pt-BR'], [['pt-BR'], 'pt-BR'], [['pt-PT'], 'pt-PT'], [['es-419'], 'es'], [['sw', 'uk-UA'], 'uk'], [['sw'], 'en'], [[], 'en']]) assert.equal(pick(list), want, String(list));
 
   const browser = await chromium.launch({headless: true, channel: 'chrome'});
+  // The gift on the ticket sticks out on purpose, so the page itself must not scroll sideways.
   const outside = () => [...document.querySelectorAll('body *')].filter(e => {
     if (e.closest('svg,select,.sr-only,dialog:not([open])')) return false;
-    const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline');
-  }).map(e => `${e.tagName} ${e.textContent.trim().slice(0, 40)}`);
+    const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1 || !e.matches('.shared,.ticket') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline');
+  }).map(e => `${e.tagName} ${e.textContent.trim().slice(0, 40)}`).concat(document.documentElement.scrollWidth > innerWidth ? ['page'] : []);
   const wide = [];
-  const sharedCoupon = async () => {
-    const page = await browser.newPage({locale: 'de-DE'}); const errors = []; page.setDefaultTimeout(40000);
+  // Everything comes from the site itself: no outside fonts or trackers on these two pages.
+  const outsideHosts = new Set();
+  const watch = page => page.on('request', r => { const {protocol, origin, hostname} = new URL(r.url()); if (protocol.startsWith('http') && origin !== base && !hostname.endsWith('.supabase.co')) outsideHosts.add(hostname); });
+  const sharedCoupon = async part => {
+    const page = await browser.newPage({locale: 'de-DE'}); const errors = []; page.setDefaultTimeout(40000); watch(page);
     page.on('pageerror', e => errors.push(e.message));
     // Drawing a QR code for every language is slow, so the languages use a text code and the QR is checked once after.
     let reply = {status: 200, json: {...coupon, code_type: 'text'}};
@@ -45,10 +49,14 @@ const coupon = {store_name: 'Example Store', discount_type: 'amount', discount_v
     await page.route('**/*.mjs', r => r.fulfill({path: path.join(root, new URL(r.request().url()).pathname), contentType: 'text/javascript'}));
     await page.goto(`${base}/c/?t=${token}`); await page.locator('#coupon').waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'de', 'browser language is used');
-    for (const tag of tags) {
+    for (const tag of part) {
       await page.selectOption('#language', tag);
       const seen = await page.evaluate(() => ({lang: document.documentElement.lang, dir: document.documentElement.dir, title: document.title,
-        copy: [...document.querySelectorAll('[data-copy]')].map(e => [e.dataset.copy, e.textContent]), expiry: document.getElementById('expiry').textContent, minimum: document.getElementById('minimum').textContent}));
+        copy: [...document.querySelectorAll('[data-copy]')].map(e => [e.dataset.copy, e.textContent]), expiry: document.getElementById('expiry').textContent, minimum: document.getElementById('minimum').textContent,
+        gift: ['store', 'discount'].some(id => { const range = document.createRange(); range.selectNodeContents(document.getElementById(id));
+          const text = range.getBoundingClientRect(), card = document.getElementById('coupon').getBoundingClientRect();
+          return document.documentElement.dir === 'rtl' ? text.left < card.left + 110 : text.right > card.right - 110; })}));
+      assert.equal(seen.gift, false, `${tag}: the gift does not cover the store or the amount`);
       assert.equal(seen.lang, tag); assert.equal(seen.dir, ['ar', 'he', 'ur'].includes(tag) ? 'rtl' : 'ltr', tag);
       for (const [key, text] of seen.copy) assert.equal(text, share[tag][key], `${tag} ${key}`);
       assert.ok(seen.title.endsWith(' · Expiry') && seen.expiry.includes(share[tag].until) && seen.expiry.includes(share[tag].from) && seen.minimum.includes(share[tag].minimum), tag);
@@ -57,9 +65,13 @@ const coupon = {store_name: 'Example Store', discount_type: 'amount', discount_v
         wide.push(...(await page.evaluate(outside)).map(text => `/c/ ${tag} ${width}: ${text}`));
       }
     }
+    if (!part.includes('ar')) { assert.deepEqual(errors, []); await page.close(); return; }
     reply = {status: 200, json: coupon}; await page.reload(); await page.locator('#code svg').waitFor();
     await page.selectOption('#language', 'ar'); await page.click('#checkout');
     assert.ok(await page.locator('#large-code svg').isVisible()); await page.click('#close');
+    reply = {status: 200, json: {...coupon, code_type: 'text', discount_value: 1250000, currency: 'UZS', expiry_date: '2026-01-31'}}; await page.reload(); await page.locator('#coupon').waitFor();
+    assert.deepEqual(await page.evaluate(() => { const range = document.createRange(), node = document.getElementById('discount').firstChild; range.setStart(node, 1); range.setEnd(node, 8);
+      return [range.toString(), range.getClientRects().length, document.getElementById('coupon').classList.contains('past'), document.getElementById('checkout').hidden]; }), ['1250000', 1, true, true], 'a long amount stays whole and an expired coupon looks expired');
     reply = {status: 404, json: {}}; await page.reload();
     await page.waitForFunction(text => document.getElementById('status').textContent === text, share.de.error);
     assert.deepEqual(errors, []); await page.close();
@@ -68,7 +80,7 @@ const coupon = {store_name: 'Example Store', discount_type: 'amount', discount_v
     const errors = [];
     for (const [index, tag] of part.entries()) {
       const context = await browser.newContext({locale: tag, viewport: {width: 320, height: 800}}); const page = await context.newPage();
-      page.setDefaultTimeout(40000); page.on('pageerror', e => errors.push(e.message)); await page.route(/fonts\.g/, r => r.abort());
+      page.setDefaultTimeout(40000); page.on('pageerror', e => errors.push(e.message)); watch(page);
       const [query, mode] = [['?type=recovery', 'recovery'], ['?type=signup', 'confirmation'], ['', 'fallback']][index % 3];
       await page.goto(`${base}/auth/confirmed/${query}`);
       await page.waitForFunction(text => document.getElementById('hint').textContent === text, auth[tag].hint);
@@ -84,14 +96,15 @@ const coupon = {store_name: 'Example Store', discount_type: 'amount', discount_v
   };
   const withoutTexts = async () => {
     const page = await browser.newPage({locale: 'de-DE'});
-    await page.route('**/words.js', r => r.abort()); await page.route(/fonts\.g/, r => r.abort());
+    await page.route('**/words.js', r => r.abort()); watch(page);
     await page.goto(`${base}/auth/confirmed/?type=recovery#example=1`);
     assert.equal(await page.locator('#btn').getAttribute('href'), 'io.supabase.expiry://auth/callback?type=recovery#example=1', 'the link works without the texts');
     assert.equal(await page.locator('#title').textContent(), 'Continue in Expiry'); await page.close();
   };
   try {
-    await Promise.all([sharedCoupon(), withoutTexts().then(() => confirmation(tags))]);
-    assert.deepEqual(wide, [], 'everything fits');
+    const halves = [0, 1].map(half => tags.filter((_, index) => index % 2 === half));
+    await Promise.all([withoutTexts(), ...halves.flatMap(half => [sharedCoupon(half), confirmation(half)])]);
+    assert.deepEqual(wide, [], 'everything fits'); assert.deepEqual([...outsideHosts], []);
     console.log(`App language checks passed: ${tags.length} language versions, shared coupon at three widths, three auth messages, right-to-left, link kept without texts.`);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

@@ -31,19 +31,21 @@ function render() {
   const hasValue = coupon.has_value !== false;
   $('discount').hidden = !hasValue;
   $('discount').textContent = hasValue ? ltr(`${coupon.discount_value}${coupon.discount_type === 'percent' ? '%' : ' '+currency}`) : '';
+  // A long amount gets a smaller size instead of a break inside the number.
+  $('discount').style.setProperty('--longest', Math.max(4, ...$('discount').textContent.split(' ').map(part => part.length)));
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
   const hasExpiry = coupon.has_expiry !== false;
   const expired = hasExpiry && coupon.expiry_date < today;
   const used = !!coupon.used_at;
   if (used) $('status').textContent = w.used;
+  $('coupon').classList.toggle('past', expired || used);
   $('expiry').hidden = !hasExpiry && !coupon.valid_from;
   $('expiry').replaceChildren(...[
     coupon.valid_from ? `${w.from} ${ltr(coupon.valid_from)}` : '',
     hasExpiry ? `${w.until} ${ltr(coupon.expiry_date)}${expired ? ' · '+w.expired : ''}` : '',
-  ].filter(Boolean).flatMap((text, index) => {
-    const part = document.createElement('span'); part.textContent = text;
-    return index ? [' · ', part] : [part];
+  ].filter(Boolean).map(text => {
+    const line = document.createElement('span'); line.textContent = text; return line;
   }));
   $('minimum').textContent = coupon.min_spend == null ? '' : `${w.minimum}: ${ltr(`${coupon.min_spend} ${currency}`)}`;
   $('raw-code').textContent = coupon.code_value ?? '';

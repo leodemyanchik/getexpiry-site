@@ -9,22 +9,28 @@
   <meta property="og:title" content="A coupon for you · Expiry">
   <meta property="og:description" content="Open a shared coupon. Save it in Expiry and remember it before it expires.">
   <title>A coupon for you · Expiry</title>
-  <link rel="stylesheet" href="/c/share.css?v=2">
-  <script type="module" src="/c/share.js?v=2"></script>
+  <meta name="theme-color" content="#0d0a1c">
+  <link rel="icon" href="/assets/home/icon.png">
+  <link rel="stylesheet" href="/assets/app-pages.css">
+  <script type="module" src="/c/share.js?v=3"></script>
 </head>
 <body>
   <header><a class="brand" href="/" aria-label="Expiry home">expiry<span>.</span></a>
     <label><span class="sr-only" data-copy="lang">Language</span><select id="language"><option value="en">English</option></select></label></header>
-  <main>
+  <main class="shared">
+    <div class="intro">
     <p class="eyebrow" data-copy="eyebrow">A little saving, shared.</p>
     <h1 data-copy="title">A coupon for you.</h1>
     <p id="status" role="status">Loading coupon…</p>
     <button id="retry" hidden data-copy="retry">Try again</button>
-    <article id="coupon" hidden aria-labelledby="store">
+    </div>
+    <article id="coupon" class="ticket" hidden aria-labelledby="store">
       <div class="ticket-top"><h2 id="store" dir="auto"></h2><p id="discount"></p><p id="expiry"></p><p id="minimum"></p></div>
-      <div class="ticket-code"><div id="code"></div><p id="raw-code"></p><p id="promo"></p></div>
+      <div class="ticket-stub">
+      <div id="code"></div><p id="raw-code"></p><p id="promo"></p>
       <button id="checkout" data-copy="checkout">Show at checkout</button>
       <p class="small" data-copy="warning">Single-use coupons can only be redeemed once. Check the store’s terms; some coupons require the original.</p>
+      </div>
     </article>
     <section class="download">
       <h2 data-copy="keep">Keep it. Don’t forget it.</h2>
