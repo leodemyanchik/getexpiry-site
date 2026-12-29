@@ -23,7 +23,11 @@ shops of its own market.
 - `site-language.js` offers the visitor's language on the English page only.
   `site-analytics.js` has consent texts in all nine languages; consent rules are
   the same as before.
-- Guides, privacy, terms, `/c/` and `/auth/` keep the design described below.
+- Guides, privacy and terms use `assets/home/home.css` plus `assets/inner.css`
+  (same colors, fonts, header and buttons). Each guide topic has its own glow and
+  objects, chosen by `data-guide-topic` on `<body>`. Check: `tests/inner-pages.test.cjs`
+  (needs Playwright).
+- `/c/` and `/auth/` keep the design described below.
 - Checks: `tests/seo.test.cjs`, `tests/site-language.test.cjs`,
   `tests/site-analytics.test.cjs`, `tests/landing.test.cjs` (needs Playwright).
 
@@ -31,7 +35,7 @@ shops of its own market.
 
 Light editorial direction: warm off-white, dark ink, Expiry purple, Outfit headings and DM Sans body text (Google Fonts with system fallbacks). UI/UX Pro Max guidance informed hierarchy, clear download actions, keyboard focus, reduced motion and responsive layout. Brand purple intentionally replaces the search tool's generic pink recommendation.
 
-- `assets/landing.css` now serves the guides; the homepage has its own styles (see above).
+- `assets/landing.css` now serves only `/auth/confirmed/` through `assets/pages.css`; other pages have new styles (see above).
 - All download links use App Store ID 6780260457; no TestFlight CTA.
 - Coupon visuals are labeled CSS illustrations, not actual app screenshots or user records.
 - Legal pages and auth handoff use `assets/pages.css`, sharing the landing's palette and typography. Legal text and auth callback script remain unchanged.
