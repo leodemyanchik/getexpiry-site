@@ -91,7 +91,21 @@ const guide = read(guidePage.file);
 assert.ok(!guide.includes('hreflang="pl" href="https://getexpiry.me/pl/"'), 'Polish guide, not homepage, is the translation');
 assert.ok(guide.includes('Import from Photos') && guide.includes('Review details'));
 assert.ok(guide.includes('Share Extension') && guide.includes('Recognition can make mistakes'));
-assert.ok(guide.includes('Default currency') && guide.includes('Custom date &amp; time') && guide.includes('Version 1.0.5'));
+assert.ok(guide.includes('Default currency') && guide.includes('Custom date &amp; time'));
+for (const page of pages.filter(p => p.topic !== 'home')) {
+  const html = read(page.file);
+  assert.ok(!/(?:Version|wersji) 1\.\d/.test(html), `no release notes in guides: ${page.route}`);
+  // The bottom tab is Loyalty / Lojalność (l10n.tabLoyalty), not Cards / Karty.
+  assert.ok(!/<strong>(?:Cards|Karty)<\/strong>/.test(html), `current tab name: ${page.route}`);
+  if (page.topic === 'reminders') continue;
+  assert.ok(html.includes(page.lang === 'en' ? '<strong>Loyalty</strong>' : '<strong>Lojalność</strong>'), `loyalty tab: ${page.route}`);
+  assert.ok(html.includes(`/assets/home/screen-coupons${page.lang === 'en' ? '' : '-pl'}.webp"`), `app screen in the page language: ${page.route}`);
+}
+for (const route of ['privacy', 'terms']) {
+  const html = read(`${route}/index.html`);
+  assert.ok(html.includes(`rel="canonical" href="${origin}/${route}/"`), `canonical: ${route}`);
+  assert.ok(/<meta name="description" content="[^"]+">/.test(html), `description: ${route}`);
+}
 assert.ok(!guide.includes('open Expiry and share the image again'), 'do not prescribe the old pre-import workaround');
 const breadcrumbs = JSON.parse(guide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 assert.equal(breadcrumbs['@type'], 'BreadcrumbList');
