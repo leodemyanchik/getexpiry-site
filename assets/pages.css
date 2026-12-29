@@ -34,6 +34,9 @@ footer { width:min(1180px,calc(100% - 80px)); margin:0 auto; border-top:1px soli
 .subtitle { color:var(--muted); font-size:17px; line-height:1.7; margin:0 0 28px; }
 .card .btn-primary { min-width:190px; }
 .hint { font-size:13px; line-height:1.7; color:var(--muted); margin:24px auto 0; max-width:340px; }
+.card .logo { direction:ltr; }
+/* Scripts with joined or tall letters: no letter spacing, more line height. */
+:is(:lang(ar),:lang(ur),:lang(he),:lang(hi),:lang(mr),:lang(bn),:lang(pa),:lang(gu),:lang(or),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(th)) .card h1 { letter-spacing:0; line-height:1.35; }
 @media(max-width:700px) {
   .container { width:calc(100% - 40px); }
   .legal-card { padding:28px 0 40px; }
@@ -44,3 +47,7 @@ footer { width:min(1180px,calc(100% - 80px)); margin:0 auto; border-top:1px soli
   .card { padding:36px 14px; }
   .card h1 { font-size:34px; }
 }
+/* These four have very long words. */
+:is(:lang(ta),:lang(te),:lang(kn),:lang(ml)) .card h1 { font-size:clamp(20px,6.4vw,34px); overflow-wrap:break-word; }
+/* Do not split Korean words or Japanese phrases. */
+:lang(ko) .card, :lang(ja) .card h1 { word-break:keep-all; overflow-wrap:break-word; }

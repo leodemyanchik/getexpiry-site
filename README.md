@@ -27,7 +27,11 @@ shops of its own market.
   (same colors, fonts, header and buttons). Each guide topic has its own glow and
   objects, chosen by `data-guide-topic` on `<body>`. Check: `tests/inner-pages.test.cjs`
   (needs Playwright).
-- `/c/` and `/auth/` keep the design described below.
+- `/c/` and `/auth/` keep the design described below. Both are in all 43 app
+  languages (45 versions: two Chinese, two Portuguese). Texts: `c/words.js` and
+  `auth/confirmed/words.js`; language names, browser language matching and
+  right-to-left: `assets/app-languages.js`. A new app language needs an entry in
+  all three. Check: `tests/app-languages.test.cjs` (needs Playwright, uses a mock coupon).
 - Checks: `tests/seo.test.cjs`, `tests/site-language.test.cjs`,
   `tests/site-analytics.test.cjs`, `tests/landing.test.cjs` (needs Playwright).
 
@@ -105,6 +109,6 @@ mixed browser languages and blocked storage. Deployment status is recorded in
 
 ## Coupon sharing
 
-`c/` contains the EN/PL/RU public coupon page. It fetches only the public snapshot endpoint, not the private coupons table. QR/barcode rendering uses locally vendored bwip-js 4.11.4; its license is in `c/vendor`. Fonts and their licenses are in `c/fonts`. No analytics or external font requests are added to this page.
+`c/` contains the public coupon page in every app language. It fetches only the public snapshot endpoint, not the private coupons table. QR/barcode rendering uses locally vendored bwip-js 4.11.4; its license is in `c/vendor`. Fonts and their licenses are in `c/fonts`. No analytics or external font requests are added to this page.
 
 Publish `.well-known/apple-app-site-association` and `.nojekyll` as well. Confirm the AASA URL returns JSON over HTTPS without redirects before enabling Universal Links. Backend and app activation prerequisites are recorded in the app repository's `docs/coupon-sharing.md`. Publishing this folder alone does not activate the feature in existing App Store builds.

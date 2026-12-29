@@ -16,79 +16,13 @@
         Open the Expiry app to finish securely.
       </p>
       <a href="io.supabase.expiry://auth/callback" class="btn-primary" id="btn"
-        >Open App</a
+        >Open Expiry</a
       >
       <p class="hint" id="hint">
-        If the app didn't open automatically, open Expiry manually and sign in
-        to your account.
+        If the app didn't open automatically, tap the button above.
       </p>
     </main>
     <script>
-      const i18n = {
-        en: {
-          confirmation: {
-            title: "Email Confirmed!",
-            subtitle:
-              "Your account is activated. Return to the Expiry app to sign in.",
-            pageTitle: "Email Confirmed — Expiry",
-          },
-          recovery: {
-            title: "Reset your password",
-            subtitle: "Open Expiry to choose a new password for your account.",
-            pageTitle: "Reset Password — Expiry",
-          },
-          fallback: {
-            title: "Continue in Expiry",
-            subtitle: "Open the Expiry app to finish securely.",
-            pageTitle: "Continue in Expiry",
-          },
-          btn: "Open Expiry",
-          hint: "If the app didn't open automatically, tap the button above.",
-        },
-        ru: {
-          confirmation: {
-            title: "Email подтверждён!",
-            subtitle:
-              "Ваш аккаунт активирован. Вернитесь в приложение Expiry для входа.",
-            pageTitle: "Email подтверждён — Expiry",
-          },
-          recovery: {
-            title: "Сброс пароля",
-            subtitle: "Откройте Expiry, чтобы установить новый пароль.",
-            pageTitle: "Сброс пароля — Expiry",
-          },
-          fallback: {
-            title: "Продолжите в Expiry",
-            subtitle: "Откройте приложение Expiry, чтобы безопасно завершить действие.",
-            pageTitle: "Продолжить в Expiry",
-          },
-          btn: "Открыть Expiry",
-          hint: "Если приложение не открылось автоматически, нажмите кнопку выше.",
-        },
-        pl: {
-          confirmation: {
-            title: "Email potwierdzony!",
-            subtitle:
-              "Twoje konto zostało aktywowane. Wróć do aplikacji Expiry, aby się zalogować.",
-            pageTitle: "Email potwierdzony — Expiry",
-          },
-          recovery: {
-            title: "Resetowanie hasła",
-            subtitle: "Otwórz Expiry, aby ustawić nowe hasło do konta.",
-            pageTitle: "Resetowanie hasła — Expiry",
-          },
-          fallback: {
-            title: "Kontynuuj w Expiry",
-            subtitle: "Otwórz aplikację Expiry, aby bezpiecznie dokończyć operację.",
-            pageTitle: "Kontynuuj w Expiry",
-          },
-          btn: "Otwórz Expiry",
-          hint: "Jeśli aplikacja nie otworzyła się automatycznie, dotknij przycisku powyżej.",
-        },
-      };
-
-      const lang = (navigator.language || "").slice(0, 2);
-      const t = i18n[lang] || i18n.en;
       const query = new URLSearchParams(window.location.search);
       const fragment = new URLSearchParams(window.location.hash.slice(1));
       const authType = fragment.get("type") || query.get("type");
@@ -98,7 +32,6 @@
           : authType === "signup" || authType === "email"
             ? "confirmation"
             : "fallback";
-      const copy = t[mode];
       const hasAuthPayload =
         query.has("code") ||
         fragment.has("access_token") ||
@@ -109,17 +42,27 @@
         window.location.search +
         window.location.hash;
 
-      document.documentElement.lang = lang in i18n ? lang : "en";
-      document.title = copy.pageTitle;
-      document.getElementById("title").textContent = copy.title;
-      document.getElementById("subtitle").textContent = copy.subtitle;
-      document.getElementById("btn").textContent = t.btn;
+      document.documentElement.dataset.mode = mode;
       document.getElementById("btn").href = callbackUrl;
-      document.getElementById("hint").textContent = t.hint;
 
       if (hasAuthPayload && !fragment.has("error_code") && !query.has("error_code")) {
         window.setTimeout(() => window.location.assign(callbackUrl), 600);
       }
+    </script>
+    <!-- Texts only. If this fails to load, the English page and the link above still work. -->
+    <script type="module">
+      import { pick, apply } from "/assets/app-languages.js";
+      import { words } from "/auth/confirmed/words.js";
+
+      const language = pick(navigator.languages ?? [navigator.language]);
+      const w = words[language];
+      const mode = document.documentElement.dataset.mode;
+      apply(language);
+      document.title = `${w[`${mode}Title`].replace(/[!。]$|\u200b/g, "").trim()} — Expiry`;
+      document.getElementById("title").textContent = w[`${mode}Title`];
+      document.getElementById("subtitle").textContent = w[`${mode}Text`];
+      document.getElementById("btn").textContent = w.button;
+      document.getElementById("hint").textContent = w.hint;
     </script>
   </body>
 </html>

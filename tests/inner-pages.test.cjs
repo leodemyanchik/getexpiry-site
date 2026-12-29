@@ -22,6 +22,8 @@ const routes = [...require('./seo-pages.cjs').filter(p => p.topic !== 'home').ma
         await page.setViewportSize({width, height: width === 812 ? 375 : 812});
         await page.goto(base + route);
         await page.evaluate(() => document.fonts.ready);
+        // Measure after the page has been drawn at the new size.
+        await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
         const wide = await page.evaluate(() => [document.documentElement.scrollWidth > innerWidth ? 'page' : '',
           ...[...document.querySelectorAll('header a, main :is(h1,h2,h3,p,li,a,summary), footer a')].filter(e => {
             const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1);
